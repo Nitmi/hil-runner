@@ -586,6 +586,7 @@ def project(manifest_blob, blobs, version):
             "0.19.0",
             "0.20.0",
             "0.21.0",
+            "0.22.0",
         ),
         "unsupported HIL load producer",
     )

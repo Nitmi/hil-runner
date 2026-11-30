@@ -1,5 +1,8 @@
 # HIL Runner
 
+Local **0.22.0** supports [nRF52840 CLOCK suites](docs/simulation-clock.md)
+with Sim Runner 0.17.0.
+
 Local **0.21.0** adds [ECB AES128 simulation suites](docs/simulation-ecb.md)
 with the exact Sim Runner 0.16.0 wheel. Native samples, 32-field snapshots,
 fault effects, failures and unknowns survive fail-stop orchestration. Fixed

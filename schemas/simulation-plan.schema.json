@@ -24,7 +24,7 @@
       "const": "embedded-hil-runner.simulation-plan.v1"
     },
     "runner_version": {
-      "const": "0.21.0"
+      "const": "0.22.0"
     },
     "execution_kind": {
       "const": "simulation"
@@ -112,6 +112,10 @@
         {
           "minProperties": 42,
           "maxProperties": 42
+        },
+        {
+          "minProperties": 44,
+          "maxProperties": 44
         }
       ]
     },

@@ -26,7 +26,7 @@ def test_ecb_requires_exact_0160_inventory(inputs, version, monkeypatch):
     for row in spec["cases"]:
         row["plan"]["sha256"] = digest(path.read_bytes())
     inputs.write_text(json.dumps(spec))
-    if version != "0.16.0":
+    if version not in ("0.16.0", "0.17.0"):
         with pytest.raises(HilError, match="ECB plans require"):
             sim.compile_plan(inputs)
     else:

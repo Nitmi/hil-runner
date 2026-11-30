@@ -3,6 +3,11 @@
 Read this file and AGENTS.md before a new task. The active workspace HANDOFF.md
 and desktop development plan track cross-repository progress.
 
+2026-11-30 local 0.22 CLOCK integration. Sim Runner 0.17 uses the exact
+44-file inventory. Earlier supported profiles keep their explicit compatible
+wheels. CLOCK suite inspection preserves the native verdict and fault status.
+Qualification records are in D:/Code/tmp/hil-trace-clock-0220-20261130.
+
 2026-11-20 local0.21 ECB integration on feat/ecb-simulation-evidence.
 Exact Sim0.16 / 42-file inventory; native ECB schema and bounded declarations
 are preserved without policy replay. Reuse13 sealed Sim results offline;
