@@ -3,6 +3,11 @@
 Read this file and AGENTS.md before a new task. The active workspace HANDOFF.md
 and desktop development plan track cross-repository progress.
 
+2026-12-01 local 0.23 PDM integration. The exact Sim 0.18 wheel has 46 files
+and also supports older profiles. Older profile fixtures now use that wheel
+as a positive case. The initial test wrapper needed an existing basetemp parent.
+Evidence root is D:/Code/tmp/hil-trace-pdm-0230-20261201.
+
 2026-11-30 local 0.22 CLOCK integration. Sim Runner 0.17 uses the exact
 44-file inventory. Earlier supported profiles keep their explicit compatible
 wheels. CLOCK suite inspection preserves the native verdict and fault status.

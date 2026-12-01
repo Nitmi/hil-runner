@@ -37,6 +37,7 @@ def test_watchdog_requires_exact_0100_inventory(inputs, version, monkeypatch):
         "0.15.0",
         "0.16.0",
         "0.17.0",
+        "0.18.0",
     ):
         with pytest.raises(HilError, match="watchdog plans require"):
             sim.compile_plan(inputs)

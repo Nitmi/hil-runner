@@ -577,6 +577,7 @@ def project(manifest_blob, blobs, source_blobs, version):
             "0.20.0",
             "0.21.0",
             "0.22.0",
+            "0.23.0",
         ),
         "unsupported HIL thermal producer",
     )

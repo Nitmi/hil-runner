@@ -61,6 +61,7 @@ PPI_MODULES = GPIOTE_MODULES | {"ppi.py", "assets/nrf52840-ppi.repl"}
 UARTE_MODULES = PPI_MODULES | {"uarte_dma.py", "assets/nrf52840-uarte-dma.repl"}
 ECB_MODULES = UARTE_MODULES | {"ecb.py", "assets/nrf52840-ecb.repl"}
 CLOCK_MODULES = ECB_MODULES | {"clock.py", "assets/nrf52840-clock.repl"}
+PDM_MODULES = CLOCK_MODULES | {"pdm.py", "assets/nrf52840-pdm.repl"}
 INVENTORIES = {
     "0.2.0": MODULES,
     "0.3.0": FLASH_MODULES,
@@ -78,6 +79,15 @@ INVENTORIES = {
     "0.15.0": UARTE_MODULES,
     "0.16.0": ECB_MODULES,
     "0.17.0": CLOCK_MODULES,
+    "0.18.0": PDM_MODULES,
+}
+PDM_PROFILE = "nrf52840-pdm-v1"
+PDM_FAULTS = ("none", "pdm-short-maxcnt", "pdm-channel-swap")
+PDM_LABELS = {
+    "model_coverage_complete": False,
+    "physical_timing_verified": False,
+    "physical_audio_verified": False,
+    "pdm_semantics": "Renode_1.17_synthetic_PCM_stereo_DMA_and_END_IRQ29",
 }
 CLOCK_PROFILE = "nrf52840-clock-v1"
 CLOCK_FAULTS = ("none", "clock-lf-event-missing", "clock-lf-irq-mask")
@@ -215,6 +225,7 @@ PROFILES = {
     "embedded-sim-runner.egu-plan.v1": (EGU_PROFILE, "renode"),
     "embedded-sim-runner.ecb-plan.v1": (ECB_PROFILE, "renode"),
     "embedded-sim-runner.clock-plan.v1": (CLOCK_PROFILE, "renode"),
+    "embedded-sim-runner.pdm-plan.v1": (PDM_PROFILE, "renode"),
     "embedded-sim-runner.uarte-dma-plan.v1": (UARTE_PROFILE, "renode"),
     "embedded-sim-runner.ppi-plan.v1": (PPI_PROFILE, "renode"),
     "embedded-sim-runner.gpiote-plan.v1": (GPIOTE_PROFILE, "renode"),
@@ -292,7 +303,7 @@ def _package(data: bytes) -> dict[str, bytes]:
             for version in INVENTORIES
             if f"embedded_sim_runner-{version}.dist-info/METADATA" in archive.namelist()
         ]
-        require(len(versions) == 1, "requires sim-runner 0.2.0 through 0.17.0 wheel")
+        require(len(versions) == 1, "requires sim-runner 0.2.0 through 0.18.0 wheel")
         version = versions[0]
         modules = INVENTORIES[version]
         metadata = f"embedded_sim_runner-{version}.dist-info/"
@@ -403,8 +414,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "Flash plans require sim-runner 0.3.0 through 0.17.0",
+            "Flash plans require sim-runner 0.3.0 through 0.18.0",
         )
         require(
             profile[0] != GPIO_PROFILE
@@ -424,8 +436,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "GPIO plans require sim-runner 0.4.0 through 0.17.0",
+            "GPIO plans require sim-runner 0.4.0 through 0.18.0",
         )
         require(
             profile[0] != S3_PROFILE
@@ -444,8 +457,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "S3 plans require sim-runner 0.5.0 through 0.17.0",
+            "S3 plans require sim-runner 0.5.0 through 0.18.0",
         )
         require(
             profile[0] != FAULT_PROFILE
@@ -463,8 +477,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "fault plans require sim-runner 0.6.0 through 0.17.0",
+            "fault plans require sim-runner 0.6.0 through 0.18.0",
         )
         require(
             profile[0] != WASM_PROFILE
@@ -481,8 +496,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "WASM plans require sim-runner 0.7.0 through 0.17.0",
+            "WASM plans require sim-runner 0.7.0 through 0.18.0",
         )
         require(
             profile[0] != SENSOR_PROFILE
@@ -498,8 +514,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "sensor plans require sim-runner 0.8.0 through 0.17.0",
+            "sensor plans require sim-runner 0.8.0 through 0.18.0",
         )
         require(
             profile[0] != SPI_PROFILE
@@ -514,8 +531,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "SPI sensor plans require sim-runner 0.9.0 through 0.17.0",
+            "SPI sensor plans require sim-runner 0.9.0 through 0.18.0",
         )
         require(
             profile[0] != WATCHDOG_PROFILE
@@ -529,8 +547,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "watchdog plans require sim-runner 0.10.0 through 0.17.0",
+            "watchdog plans require sim-runner 0.10.0 through 0.18.0",
         )
         require(
             profile[0] != RTC_PROFILE
@@ -543,8 +562,9 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "RTC plans require sim-runner 0.11.0 through 0.17.0",
+            "RTC plans require sim-runner 0.11.0 through 0.18.0",
         )
         require(
             profile[0] != EGU_PROFILE
@@ -556,33 +576,49 @@ def compile_plan(spec_path: Path, expected=None) -> dict:
                 UARTE_MODULES,
                 ECB_MODULES,
                 CLOCK_MODULES,
+                PDM_MODULES,
             ),
-            "EGU plans require sim-runner 0.12.0 through 0.17.0",
+            "EGU plans require sim-runner 0.12.0 through 0.18.0",
         )
         require(
             profile[0] != GPIOTE_PROFILE
             or set(files)
-            in (GPIOTE_MODULES, PPI_MODULES, UARTE_MODULES, ECB_MODULES, CLOCK_MODULES),
-            "GPIOTE plans require sim-runner 0.13.0 through 0.17.0",
+            in (
+                GPIOTE_MODULES,
+                PPI_MODULES,
+                UARTE_MODULES,
+                ECB_MODULES,
+                CLOCK_MODULES,
+                PDM_MODULES,
+            ),
+            "GPIOTE plans require sim-runner 0.13.0 through 0.18.0",
         )
         require(
             profile[0] != PPI_PROFILE
-            or set(files) in (PPI_MODULES, UARTE_MODULES, ECB_MODULES, CLOCK_MODULES),
-            "PPI plans require sim-runner 0.14.0 through 0.17.0",
+            or set(files) in (PPI_MODULES, UARTE_MODULES, ECB_MODULES, CLOCK_MODULES, PDM_MODULES),
+            "PPI plans require sim-runner 0.14.0 through 0.18.0",
         )
         require(
             profile[0] != UARTE_PROFILE
-            or set(files) in (UARTE_MODULES, ECB_MODULES, CLOCK_MODULES),
-            "UARTE plans require sim-runner 0.15.0 through 0.17.0",
+            or set(files) in (UARTE_MODULES, ECB_MODULES, CLOCK_MODULES, PDM_MODULES),
+            "UARTE plans require sim-runner 0.15.0 through 0.18.0",
         )
         require(
-            profile[0] != ECB_PROFILE or set(files) in (ECB_MODULES, CLOCK_MODULES),
-            "ECB plans require sim-runner 0.16.0 or 0.17.0",
+            profile[0] != ECB_PROFILE or set(files) in (ECB_MODULES, CLOCK_MODULES, PDM_MODULES),
+            "ECB plans require sim-runner 0.16.0 through 0.18.0",
         )
         require(
             profile[0] != CLOCK_PROFILE
-            or (set(files) == CLOCK_MODULES and doc.get("runner_version") == "0.17.0"),
-            "CLOCK plans require sim-runner 0.17.0",
+            or (
+                (set(files) == CLOCK_MODULES and doc.get("runner_version") == "0.17.0")
+                or (set(files) == PDM_MODULES and doc.get("runner_version") == "0.18.0")
+            ),
+            "CLOCK plans require sim-runner 0.17.0 or 0.18.0",
+        )
+        require(
+            profile[0] != PDM_PROFILE
+            or (set(files) == PDM_MODULES and doc.get("runner_version") == "0.18.0"),
+            "PDM plans require sim-runner 0.18.0",
         )
         for key, value in {
             "execution_kind": "simulation",
@@ -820,6 +856,8 @@ def run(path: Path, sha: str, output: Path) -> dict:
                 state.update(ecb_evidence(value))
             if row["profile"] == CLOCK_PROFILE:
                 state.update(clock_evidence(value))
+            if row["profile"] == PDM_PROFILE:
+                state.update(pdm_evidence(value))
             if row["profile"] == UARTE_PROFILE:
                 state.update(uarte_evidence(value))
             if row["profile"] == PPI_PROFILE:
@@ -1028,6 +1066,66 @@ def gpio_evidence(native):
             virtual_time=copy.deepcopy(native.get("virtual_time")),
         )
     return result
+
+
+def pdm_evidence(native):
+    """Carry the native verdict and observations into the suite report."""
+    require(
+        native.get("schema_version") == "embedded-sim-runner.pdm-report.v1"
+        and native.get("profile") == PDM_PROFILE
+        and all(type(native.get(k)) is type(v) and native[k] == v for k, v in PDM_LABELS.items()),
+        "invalid PDM identity/qualification",
+    )
+    fault, budget, assertions = (
+        native.get(k) for k in ("fault_scenario", "virtual_time", "assertions")
+    )
+    require(type(fault) is str and fault in PDM_FAULTS, "invalid PDM fault")
+    require(
+        isinstance(budget, dict)
+        and set(budget) == {"domain", "requested_ms", "completed"}
+        and budget["domain"] == "renode_emulation"
+        and type(budget["requested_ms"]) is int
+        and budget["requested_ms"] == 2
+        and type(budget["completed"]) is bool,
+        "invalid PDM virtual budget",
+    )
+    require(
+        isinstance(assertions, dict) or assertions is None and not native["ok"],
+        "invalid PDM evidence",
+    )
+    if assertions is not None:
+        require(
+            assertions.get("fault_scenario") == fault
+            and all(
+                type(assertions.get(k)) is type(v) and assertions[k] == v
+                for k, v in PDM_LABELS.items()
+            )
+            and type(assertions.get("nominal_regression_passed")) is bool
+            and isinstance(assertions.get("samples"), list)
+            and len(assertions["samples"]) <= 1
+            and isinstance(assertions.get("model_observations"), list)
+            and len(assertions["model_observations"]) in (0, 3),
+            "invalid PDM declarations",
+        )
+        effect = exact(assertions.get("fault"), ("id", "effect_observed", "status"))
+        value = effect["effect_observed"]
+        require(
+            effect["id"] == fault
+            and (value is None or type(value) is bool)
+            and effect["status"]
+            == ("not_evaluated" if value is None else "observed" if value else "not_observed")
+            and (fault != "none" or value is None)
+            and (not native["ok"] or (fault == "none" and assertions["nominal_regression_passed"])),
+            "invalid PDM effect",
+        )
+    return {
+        **PDM_LABELS,
+        "fault_scenario": fault,
+        "fault_request": {"id": fault, "phase": None if fault == "none" else "pre_start"},
+        "pdm_evidence": copy.deepcopy(assertions),
+        "native_errors": copy.deepcopy(native.get("errors")),
+        "virtual_time": copy.deepcopy(budget),
+    }
 
 
 def clock_evidence(native):
@@ -1709,9 +1807,12 @@ def inspect_report(path: Path, sha: str) -> dict:
                 UARTE_PROFILE,
                 ECB_PROFILE,
                 CLOCK_PROFILE,
+                PDM_PROFILE,
             ):
                 expected = (
-                    clock_evidence(native)
+                    pdm_evidence(native)
+                    if planned["profile"] == PDM_PROFILE
+                    else clock_evidence(native)
                     if planned["profile"] == CLOCK_PROFILE
                     else ecb_evidence(native)
                     if planned["profile"] == ECB_PROFILE

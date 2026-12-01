@@ -1,5 +1,8 @@
 # HIL Runner
 
+Local **0.23.0** supports [nRF52840 PDM suites](docs/simulation-pdm.md)
+with Sim Runner 0.18.0.
+
 Local **0.22.0** supports [nRF52840 CLOCK suites](docs/simulation-clock.md)
 with Sim Runner 0.17.0.
 

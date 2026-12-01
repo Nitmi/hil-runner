@@ -355,6 +355,7 @@ def build(spec_blob, blobs, producer_version):
             "0.20.0",
             "0.21.0",
             "0.22.0",
+            "0.23.0",
         ),
         "unsupported HIL instrument producer",
     )

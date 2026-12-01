@@ -35,6 +35,7 @@ def test_spi_requires_090_exact_inventory_and_matching_profile(inputs, version, 
         "0.15.0",
         "0.16.0",
         "0.17.0",
+        "0.18.0",
     ):
         with pytest.raises(HilError, match="SPI sensor plans require"):
             sim.compile_plan(inputs)
